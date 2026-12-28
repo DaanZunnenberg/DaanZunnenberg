@@ -149,6 +149,6 @@ def draw(seed, still=False):
 <rect y="{H - 120}" width="{W}" height="120" fill="url(#floor)"/>
 <text x="40" y="70" font-size="42" font-weight="600" letter-spacing="-.4">Daan Zunnenberg</text>
 <text class="i" x="41" y="101" font-size="20" style="fill:#ffd2a6">mathematician, ML and AI enthusiast, quant researcher</text>
-<text x="41" y="{H - 24}" font-size="17">E sup<tspan class="i"> X</tspan>{small('<tspan class="i">t</tspan>')}<tspan dy="-4"> \u224d <tspan class="i">\u03b3</tspan></tspan>{small("2")}<tspan dy="-4">(<tspan class="i">T</tspan>, <tspan class="i">d</tspan>)</tspan></text>
+<text x="41" y="{H - 24}" font-size="17">E sup{small('<tspan class="i">t</tspan>∈<tspan class="i">T</tspan>')}<tspan class="i" dy="-4"> X</tspan>{small('<tspan class="i">t</tspan>')}<tspan dy="-4"> \u224d <tspan class="i">\u03b3</tspan></tspan>{small("2")}<tspan dy="-4">(<tspan class="i">T</tspan>, <tspan class="i">d</tspan>)</tspan></text>
 <text x="{W - 40}" y="{H - 24}" text-anchor="end" font-size="15" style="fill:{MUTED}">chaining to the summit of a Gaussian process</text>'''
     return svg(W, H, "Daan Zunnenberg: mathematician, machine learning and AI enthusiast, and quant researcher", css, body, defs)

@@ -6,15 +6,19 @@ I'm a PhD researcher at Leiden University, where I study the kind of mathematics
 
 ### Generic chaining
 
-How large does a random process $(X_t)_{t \in T}$ get? Chaining writes $X_t$ as a sum of increments along finer and finer approximations of $t$. **Generic** chaining replaces fixed nets with an admissible sequence of partitions, $|\mathcal A_n| \le 2^{2^n}$, that adapts to the geometry of $T$:
+Let $(X_t)_{t \in T}$ be a centered Gaussian process, and equip $T$ with the metric $d(s,t) = (\mathbb{E}|X_s - X_t|^2)^{1/2}$. How large is $\mathbb{E}\sup_{t \in T} X_t$? Chaining approximates each $t \in T$ on successively finer scales and controls the increments of the process along the way. Generic chaining organizes these approximations in an admissible sequence, that is, an increasing sequence $(\mathcal{A}_n)_{n \ge 0}$ of partitions of $T$ with $|\mathcal{A}_0| = 1$ and $|\mathcal{A}_n| \le 2^{2^n}$ for $n \ge 1$. Write $A_n(t)$ for the element of $\mathcal{A}_n$ that contains $t$, and $\Delta(A)$ for the diameter of $A \subseteq T$ with respect to $d$. Talagrand's functional is then defined by
 
-$$\gamma_2(T,d) = \inf_{(\mathcal A_n)} \sup_{t \in T} \sum_{n \ge 0} 2^{n/2} \Delta\big(A_n(t)\big)$$
+$$\gamma_2(T,d) = \inf_{(\mathcal{A}_n)} \, \sup_{t \in T} \, \sum_{n \ge 0} 2^{n/2} \Delta(A_n(t)),$$
 
-The supremum sits *outside* the sum, so each point pays only for its own chain of cells. Dudley's entropy integral takes the worst cell at every scale, and can be far from sharp. For Gaussian processes, $\gamma_2$ gives the right order in both directions. In learning theory, the same quantity controls uniform deviations over a function class.
+where the infimum is taken over all admissible sequences. The majorizing measure theorem states that
 
-<a href="partitions.py"><img src="assets/partitions.svg" width="100%" alt="An endless zoom into a Gaussian field. Each cell bursts into 4, 4, 16 and then 256 smaller cells, while bars show the terms of the gamma-2 functional for the point being followed."></a>
+$$\frac{1}{L} \, \gamma_2(T,d) \le \mathbb{E} \sup_{t \in T} X_t \le L \, \gamma_2(T,d)$$
 
-My papers in progress take this beyond independence: maximal inequalities for empirical processes of $\beta$-mixing data, built on admissible partitions and coupling.
+for a universal constant $L > 0$. Since the supremum is taken outside the sum, each point contributes only through its own chain of cells. Dudley's entropy integral takes the supremum at every scale separately, and it is not sharp in general. In statistical learning theory, the upper bound extends to processes with subgaussian increments and yields uniform deviation bounds over classes of functions.
+
+<a href="partitions.py"><img src="assets/chaining.svg" width="100%" alt="An endless zoom into a Gaussian field. Each cell bursts into 4, 4, 16 and then 256 smaller cells, while bars show the terms of the gamma-2 functional for the point being followed."></a>
+
+In joint work in progress with Alexander Dürre, I extend these ideas to dependent data. We prove maximal inequalities for empirical processes of $\beta$-mixing random variables by combining admissible partitions with coupling.
 
 ### Research and projects
 

@@ -13,7 +13,7 @@ out = Path(__file__).parent / "assets"
 out.mkdir(exist_ok=True)
 drawings = {
     "header": landscape.draw, "header-still": lambda s: landscape.draw(s, still=True),
-    "partitions": partitions.draw, "volatility": gallery.volatility, "stationarity": gallery.stationarity,
+    "chaining": partitions.draw, "volatility": gallery.volatility, "stationarity": gallery.stationarity,
     "depth": gallery.depth, "market": gallery.market,
 }
 for name, make in drawings.items():

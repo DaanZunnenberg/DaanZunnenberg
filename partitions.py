@@ -286,6 +286,6 @@ def draw(seed):
 <text x="40" y="88" font-size="15" style="fill:{MUTED}">one point <tspan class="i">t</tspan> of a Gaussian field, through</text>
 <text x="40" y="107" font-size="15" style="fill:{MUTED}">an admissible sequence of partitions</text>
 {hud}
-<text x="40" y="{H - 82}" font-size="15" style="fill:{MUTED}">bars: 2{up("n/2")} \u0394(<tspan class="i">A</tspan>{down("n")}(<tspan class="i">t</tspan>))</text>
-<text x="40" y="{H - 40}" font-size="19"><tspan class="i">\u03b3</tspan>{down("2")}(<tspan class="i">T</tspan>, <tspan class="i">d</tspan>) = inf sup{down('<tspan class="i">t</tspan>')} \u03a3 2{up("n/2")} \u0394(<tspan class="i">A</tspan>{down("n")}(<tspan class="i">t</tspan>))</text>'''
+<text x="40" y="{H - 82}" font-size="15" style="fill:{MUTED}">The bars show 2{up("n/2")} \u0394(<tspan class="i">A</tspan>{down("n")}(<tspan class="i">t</tspan>)).</text>
+<text x="40" y="{H - 40}" font-size="19"><tspan class="i">\u03b3</tspan>{down("2")}(<tspan class="i">T</tspan>, <tspan class="i">d</tspan>) = inf sup{down('<tspan class="i">t</tspan>∈<tspan class="i">T</tspan>')} \u03a3{down('<tspan class="i">n</tspan>≥0')} 2{up("n/2")} \u0394(<tspan class="i">A</tspan>{down("n")}(<tspan class="i">t</tspan>))</text>'''
     return svg(W, H, "Generic chaining: a zoom through an admissible sequence of partitions", css, body, defs)
