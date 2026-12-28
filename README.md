@@ -1,4 +1,4 @@
-<a href="landscape.py"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/landscape-still.svg"><img src="assets/landscape.svg" width="100%" alt="Daan Zunnenberg: mathematician, machine learning and AI enthusiast, and quant researcher. A moving random landscape at dusk, with chains of light hopping through finer and finer nets to its summit."></picture></a>
+<a href="landscape.py"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/header-still.svg"><img src="assets/header.svg" width="100%" alt="Daan Zunnenberg: mathematician, machine learning and AI enthusiast, and quant researcher. A moving random landscape at dusk, with chains of light hopping through finer and finer nets to its summit."></picture></a>
 
 I'm **Daan Zunnenberg**, a mathematician, **machine learning** and **AI** enthusiast, and quant researcher, with knowledge in high-dimensional probability, empirical process theory, **statistical learning theory**, stochastic processes, volatility modelling and market making.
 

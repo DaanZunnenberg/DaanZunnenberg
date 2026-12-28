@@ -12,7 +12,7 @@ seed = int(day.strftime("%Y%m%d"))
 out = Path(__file__).parent / "assets"
 out.mkdir(exist_ok=True)
 drawings = {
-    "landscape": landscape.draw, "landscape-still": lambda s: landscape.draw(s, still=True),
+    "header": landscape.draw, "header-still": lambda s: landscape.draw(s, still=True),
     "partitions": partitions.draw, "volatility": gallery.volatility, "stationarity": gallery.stationarity,
     "depth": gallery.depth, "market": gallery.market,
 }
