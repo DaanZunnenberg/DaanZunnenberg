@@ -14,7 +14,7 @@ out.mkdir(exist_ok=True)
 drawings = {
     "header": landscape.draw, "header-still": lambda s: landscape.draw(s, still=True),
     "chaining": partitions.draw, "volatility": gallery.volatility, "stationarity": gallery.stationarity,
-    "depth": gallery.depth, "market": gallery.market,
+    "depth": gallery.depth, "market-making": gallery.market,
 }
 for name, make in drawings.items():
     if name == "chaining" and (out / "chaining.svg").exists():
