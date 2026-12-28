@@ -27,10 +27,10 @@ In joint work in progress with Alexander Dürre, I extend these ideas to depende
 ### Research and projects
 
 <p align="center">
-<a href="https://github.com/DaanZunnenberg/FunctionalScale"><img src="assets/volatility.svg" width="49%" alt="Functional volatility: rings, one for each trading day, expand outward and bulge where volatility was high"></a>
+<a href="https://github.com/DaanZunnenberg/FunctionalScale"><img src="assets/volatility.svg" width="49%" alt="Functional volatility: a glowing three-dimensional surface in which a shock to the volatility curve of one day rises in the centre and ripples outward into later days"></a>
 <a href="https://github.com/DaanZunnenberg/FunctionalMH"><img src="assets/stationarity.svg" width="49%" alt="Stationarity: a diffusion wanders between three wells while its occupation measure builds up"></a>
-<a href="https://daanzunnenberg.com/publications/"><img src="assets/depth.svg" width="49%" alt="Tukey depth: rotating halfspaces leave nested regions around the median of a point cloud"></a>
-<a href="gallery.py"><img src="assets/market.svg" width="49%" alt="Market making: trades collide with a bid and an ask plate, and inventory pushes both plates sideways"></a>
+<a href="https://daanzunnenberg.com/publications/"><img src="assets/depth.svg" width="49%" alt="Tukey depth: nested convex regions rise into a rotating tower with the Tukey median at the summit, while a halfspace boundary rolls around it"></a>
+<a href="gallery.py"><img src="assets/market.svg" width="49%" alt="Market making: a flight through a limit order book, with bid and ask depth as canyon walls, the mid price as a river and two quotes as rails"></a>
 </p>
 
 - **[Functional volatility surface modelling](https://daanzunnenberg.com/projects/functional-volatility-surface-modelling/)**: score-driven GAS-GARCH dynamics for whole intraday volatility curves in $`L^2[0,1]`$, with a B-spline basis and a Student *t* likelihood that damps outliers. [Code](https://github.com/DaanZunnenberg/FunctionalScale)
@@ -41,6 +41,6 @@ In joint work in progress with Alexander Dürre, I extend these ideas to depende
 
 The diffusion in the second picture follows Langevin dynamics, the same kind of stochastic differential equation that score-based **generative AI** samples from.
 
-<sub>Every picture is simulated in Python from the model it shows, and redrawn each Monday from a new random seed.</sub>
+<sub>Every picture is simulated in Python from the model it shows. All but the generic chaining animation are redrawn each Monday from a new random seed.</sub>
 
 [Website](https://daanzunnenberg.com) · [Publications](https://daanzunnenberg.com/publications/) · [Google Scholar](https://scholar.google.com/citations?user=JLg2KjEAAAAJ) · [LinkedIn](https://www.linkedin.com/in/daanzunnenberg/)

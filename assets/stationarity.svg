@@ -7,7 +7,7 @@ text{font-family:Baskerville,'Libre Baskerville','Iowan Old Style','Palatino Lin
 @keyframes fill{0%{opacity:.1}80%,94%{opacity:1}100%{opacity:.1}}.f{animation:fill 20s linear infinite}
 @keyframes walk{0%{stroke-dashoffset:1;opacity:1}90%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}.w{stroke-dasharray:1;animation:walk 20s linear infinite}
 @keyframes head{0%{stroke-dashoffset:.004}90%,100%{stroke-dashoffset:-.996}}.h{stroke-dasharray:.004 2;animation:head 20s linear infinite}
-@keyframes orbit{0%{transform:rotate(0) scale(.92)}50%{transform:rotate(0deg) scale(1.08)}100%{transform:rotate(0deg) scale(.92)}}
+@keyframes orbit{50%{transform:scale(1.08)}}
 .o{transform-origin:210px 164px;animation:orbit 24s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.6}}.b{animation:breathe 9s ease-in-out infinite}
 

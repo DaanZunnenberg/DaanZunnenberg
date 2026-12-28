@@ -17,4 +17,6 @@ drawings = {
     "depth": gallery.depth, "market": gallery.market,
 }
 for name, make in drawings.items():
+    if name == "chaining" and (out / "chaining.svg").exists():
+        continue        # kept as it is; delete the file to draw a new one
     (out / f"{name}.svg").write_text(make(seed), encoding="utf-8")
