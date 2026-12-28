@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 500" width="840" height="500" role="img" aria-labelledby="t">
-<title id="t">Daan Zunnenberg: mathematician, AI scientist and quant</title>
+<title id="t">Daan Zunnenberg: mathematician, machine learning and AI enthusiast, and quant researcher</title>
 <style>
 text{font-family:Baskerville,'Libre Baskerville','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;fill:#f6f1ea}
 .i{font-style:italic}
@@ -72,7 +72,7 @@ text{font-family:Baskerville,'Libre Baskerville','Iowan Old Style','Palatino Lin
 <g stroke="#ffb65c"><path stroke-width="28" stroke-opacity=".2" d="M102.9 321.9h0"></path><path stroke-width="11" d="M102.9 321.9h0"></path></g><path class="w0" pathLength="1" stroke="#ff6b8b" stroke-width="13" stroke-opacity="0.16" d="M102.9 321.9Q431.0 62.0 759.2 267.5"></path><path class="w0" pathLength="1" stroke="#ff6b8b" stroke-width="6" stroke-opacity="0.4" d="M102.9 321.9Q431.0 62.0 759.2 267.5"></path><path class="w0" pathLength="1" stroke="#ffe3df" stroke-width="2.4" stroke-opacity="1" d="M102.9 321.9Q431.0 62.0 759.2 267.5"></path><path class="w1" pathLength="1" stroke="#ff6b8b" stroke-width="13" stroke-opacity="0.16" d="M759.2 267.5Q691.8 179.6 624.5 225.9"></path><path class="w1" pathLength="1" stroke="#ff6b8b" stroke-width="6" stroke-opacity="0.4" d="M759.2 267.5Q691.8 179.6 624.5 225.9"></path><path class="w1" pathLength="1" stroke="#ffe3df" stroke-width="2.4" stroke-opacity="1" d="M759.2 267.5Q691.8 179.6 624.5 225.9"></path><path class="w2" pathLength="1" stroke="#ff6b8b" stroke-width="13" stroke-opacity="0.16" d="M624.5 225.9Q651.6 159.9 678.7 182.4"></path><path class="w2" pathLength="1" stroke="#ff6b8b" stroke-width="6" stroke-opacity="0.4" d="M624.5 225.9Q651.6 159.9 678.7 182.4"></path><path class="w2" pathLength="1" stroke="#ffe3df" stroke-width="2.4" stroke-opacity="1" d="M624.5 225.9Q651.6 159.9 678.7 182.4"></path><g class="peak" stroke="#f6f1ea"><path class="ring" stroke-width="60" stroke-opacity=".12" d="M678.7 182.4h0"></path><path stroke="#ffb65c" stroke-width="30" stroke-opacity=".35" d="M678.7 182.4h0"></path><path stroke-width="10" d="M678.7 182.4h0"></path></g></g>
 <rect y="380" width="840" height="120" fill="url(#floor)"/>
 <text x="40" y="70" font-size="42" font-weight="600" letter-spacing="-.4">Daan Zunnenberg</text>
-<text class="i" x="41" y="101" font-size="20" style="fill:#ffd2a6">mathematician, AI scientist, quant</text>
+<text class="i" x="41" y="101" font-size="20" style="fill:#ffd2a6">mathematician, ML and AI enthusiast, quant researcher</text>
 <text x="41" y="476" font-size="17">E sup<tspan class="i"> X</tspan><tspan font-size="11" dy="4"><tspan class="i">t</tspan></tspan><tspan dy="-4"> ≍ <tspan class="i">γ</tspan></tspan><tspan font-size="11" dy="4">2</tspan><tspan dy="-4">(<tspan class="i">T</tspan>, <tspan class="i">d</tspan>)</tspan></text>
 <text x="800" y="476" text-anchor="end" font-size="15" style="fill:#b4bbd6">chaining to the summit of a Gaussian process</text>
 </g></svg>

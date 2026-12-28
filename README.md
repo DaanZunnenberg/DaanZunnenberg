@@ -1,6 +1,8 @@
-<a href="landscape.py"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/landscape-still.svg"><img src="assets/landscape.svg" width="100%" alt="Daan Zunnenberg: mathematician, AI scientist and quant. A moving random landscape at dusk, with chains of light hopping through finer and finer nets to its summit."></picture></a>
+<a href="landscape.py"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/landscape-still.svg"><img src="assets/landscape.svg" width="100%" alt="Daan Zunnenberg: mathematician, machine learning and AI enthusiast, and quant researcher. A moving random landscape at dusk, with chains of light hopping through finer and finer nets to its summit."></picture></a>
 
-I'm **Daan Zunnenberg**, a mathematician, AI scientist and quant. I'm a PhD researcher at Leiden University in high-dimensional probability and **statistical learning theory**, the mathematics behind why **machine learning** generalizes. Before that, I built market-making algorithms as a quantitative developer.
+I'm **Daan Zunnenberg**, a mathematician, **machine learning** and **AI** enthusiast, and quant researcher, with knowledge in high-dimensional probability, empirical process theory, **statistical learning theory**, stochastic processes, volatility modelling and market making.
+
+I'm a PhD researcher at Leiden University, where I study the kind of mathematics that explains why machine learning models generalize. Before that, I built market-making algorithms as a quantitative developer.
 
 ### Generic chaining
 
