@@ -218,7 +218,7 @@ def market(seed):
     bell = np.exp(-np.arange(-7, 8) ** 2 / 18.0)
     wrap = lambda v: np.convolve(np.concatenate([v[-7:], v, v[:7]]), bell / bell.sum(), "valid")
     # Regimes: distance of the best quote, number of extra rungs, volatility.
-    plan = [(.6, 0, .8), (.66, 3, 1.0), (1.5, 3, 1.9), (.66, 2, 1.0), (.6, 0, .8), (1.3, 2, 1.7), (.66, 3, 1.0)]
+    plan = [(.6, 0, .8), (.66, 3, 1.0), (1.25, 3, 1.9), (.66, 2, 1.0), (.6, 0, .8), (1.15, 2, 1.7), (.66, 3, 1.0)]
     start = int(rng.integers(len(plan)))
     stage = [plan[(start + i * len(plan) // n) % len(plan)] for i in range(n)]
     width, extra, vol = [wrap(np.array([float(p[c]) for p in stage])) for c in range(3)]
@@ -228,7 +228,7 @@ def market(seed):
         skew = max(-1.0, min(1.0, .2 * q))
         qs.append(skew)
         for side, sign in (("bid", 1), ("ask", -1)):
-            if rng.random() < .36 * math.exp(-k * (width[i] - .6 + .5 * sign * skew)):
+            if rng.random() < .36 * math.exp(-k * (width[i] - .6 + .38 * sign * skew)):
                 l = 0
                 while True:
                     q += sign
@@ -261,7 +261,7 @@ def market(seed):
 
     def quote(i, sign, l):
         """Screen position of rung l: resting on the book wall once it is beyond the best price."""
-        away = sign * unit * (width[i] + gap * l) - unit * .5 * skew[i]
+        away = sign * unit * (width[i] + gap * l) - unit * .38 * skew[i]
         cum = np.concatenate([[0], np.cumsum(noise[i, 0 if sign < 0 else 1] * scale)])
         climb = np.interp((abs(away) - unit * 1.05) / 31 + .5, np.arange(levels + 1), cum)
         return vx + mid[i] * 1.5 + away, vy + deck - 12 - 15 * climb
