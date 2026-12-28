@@ -208,25 +208,36 @@ def stationarity(seed):
 def market(seed):
     """A flight through a limit order book. Each slice is one moment: the cumulative depth on
     the bid side (blue) and the ask side (rose) forms the walls of a canyon, and the mid price
-    is the river. The two rails are the market maker's quotes, r -/+ delta with r = s - q gamma sigma^2
-    (Avellaneda and Stoikov), so inventory q pushes both rails to one side. Flares are fills."""
+    is the river. The rails are the market maker's quotes around r = s - q gamma sigma^2 (Avellaneda
+    and Stoikov), so inventory q pushes both sides one way. Quoting moves between three regimes:
+    one tight level, a ladder of price levels, and a deeper ladder when the price is volatile.
+    Flares are fills, and a large trade sweeps several rungs."""
     rng = np.random.default_rng(seed)
     slices, sub, cycle = 54, 3, 34
-    n = slices * sub
-    gamma, sigma, k, rate = .1, 1.9, 1.4, 1.0
+    n, k, rungs, gap = slices * sub, 1.4, 4, .4
+    bell = np.exp(-np.arange(-7, 8) ** 2 / 18.0)
+    wrap = lambda v: np.convolve(np.concatenate([v[-7:], v, v[:7]]), bell / bell.sum(), "valid")
+    # Regimes: distance of the best quote, number of extra rungs, volatility.
+    plan = [(.6, 0, .8), (.66, 3, 1.0), (1.5, 3, 1.9), (.66, 2, 1.0), (.6, 0, .8), (1.3, 2, 1.7), (.66, 3, 1.0)]
+    start = int(rng.integers(len(plan)))
+    stage = [plan[(start + i * len(plan) // n) % len(plan)] for i in range(n)]
+    width, extra, vol = [wrap(np.array([float(p[c]) for p in stage])) for c in range(3)]
+    active = lambda i, l: min(1.0, max(0.0, extra[i] - l + 1))      # how far rung l is switched on
     q, qs, fills = 0, [], {}
-    half = .85
     for i in range(n):
         skew = max(-1.0, min(1.0, .2 * q))
         qs.append(skew)
         for side, sign in (("bid", 1), ("ask", -1)):
-            if rng.random() < .34 * math.exp(-k * (half + sign * skew) + k * half):
-                q += sign
-                fills.setdefault(i, []).append(side)
-    walk = np.cumsum(rng.normal(size=n))
+            if rng.random() < .36 * math.exp(-k * (width[i] - .6 + .5 * sign * skew)):
+                l = 0
+                while True:
+                    q += sign
+                    fills.setdefault(i, []).append((side, l))
+                    l += 1
+                    if l >= rungs or active(i, l) < .6 or rng.random() > .5:
+                        break
+    walk = np.cumsum(rng.normal(size=n) * vol)
     walk -= np.linspace(0, walk[-1], n)                 # the flight is a loop
-    bell = np.exp(-np.arange(-7, 8) ** 2 / 18.0)
-    wrap = lambda v: np.convolve(np.concatenate([v[-7:], v, v[:7]]), bell / bell.sum(), "valid")
     mid, skew = wrap(walk), wrap(np.array(qs))
     mid *= 62 / max(abs(mid).max(), 1)
 
@@ -246,6 +257,15 @@ def market(seed):
             f".r{{transform-box:fill-box;transform-origin:center;animation:shock {cycle}s ease-out infinite}}\n")
     css += f"@keyframes bank{{from{{transform:rotate(-5deg) translateX(9px)}}to{{transform:rotate(5deg) translateX(-9px)}}}}.o2{{transform-origin:{vx}px {vy}px;animation:bank 9s ease-in-out infinite alternate}}\n"
     unit, deck = 74, 138                                # pixels per price step at distance 1, height of the camera
+    scale = .35 + .11 * np.arange(levels)
+
+    def quote(i, sign, l):
+        """Screen position of rung l: resting on the book wall once it is beyond the best price."""
+        away = sign * unit * (width[i] + gap * l) - unit * .5 * skew[i]
+        cum = np.concatenate([[0], np.cumsum(noise[i, 0 if sign < 0 else 1] * scale)])
+        climb = np.interp((abs(away) - unit * 1.05) / 31 + .5, np.arange(levels + 1), cum)
+        return vx + mid[i] * 1.5 + away, vy + deck - 12 - 15 * climb
+
     art = ""
     for i in range(n):
         delay = -cycle * i / n                          # larger i is closer to the viewer
@@ -254,7 +274,7 @@ def market(seed):
         body = ""
         if i % sub == 0:
             for a, sign, c in ((0, -1, ICE), (1, 1, ROSE)):
-                cum = np.cumsum(noise[i, a] * (.35 + .11 * np.arange(levels)))
+                cum = np.cumsum(noise[i, a] * scale)
                 pts, y = [], 0.0
                 x = x0 + sign * unit * 1.05
                 pts.append((x, y0))
@@ -266,12 +286,16 @@ def market(seed):
                 body += (f'<path d="{d}V{y0:.0f}Z" fill="url(#w{a})" /><path d="{d}" stroke="{c}" stroke-width="2" stroke-opacity=".7"/>')
             body += f'<path d="M{x0 - unit * 1.05:.0f},{y0:.0f}H{x0 + unit * 1.05:.0f}" stroke="{VIOLET}" stroke-opacity=".5" stroke-width="1.4"/>'
         for sign, c in ((-1, ICE), (1, ROSE)):
-            xr = x0 + unit * (sign * half * .82 - skew[i] * .5)
-            body += f'<circle cx="{xr:.1f}" cy="{y0 - 12:.0f}" r="4.6" fill="{mix(c, WHITE, .35)}"/>'
+            spots = [(*quote(i, sign, l), active(i, l)) for l in range(rungs)]
+            spots = [p for p in spots if p[2] > .05]
+            if i % sub == 0 and len(spots) > 1:         # rungs join the rails into a ladder
+                body += (f'<path d="{line([p[:2] for p in spots])}" stroke="{mix(c, WHITE, .6)}" stroke-width="2.6" '
+                         f'stroke-opacity="{.75 * spots[1][2]:.2f}"/>')
+            for l, (xr, yr, on) in enumerate(spots):
+                body += (f'<circle cx="{xr:.1f}" cy="{yr:.1f}" r="{(4.8 - .5 * l) * on:.1f}" fill="{mix(c, WHITE, .45 - .08 * l)}"/>')
         body += f'<circle cx="{x0:.1f}" cy="{y0 - 3:.0f}" r="5.4" fill="{AMBER}"/>'
-        for side in fills.get(i, []):
-            sign = -1 if side == "bid" else 1
-            xr, yr = x0 + unit * (sign * half * .82 - skew[i] * .5), y0 - 12
+        for side, l in fills.get(i, []):
+            xr, yr = quote(i, -1 if side == "bid" else 1, l)
             c = ICE if side == "bid" else ROSE
             body += (f'<circle class="x" style="animation-delay:{delay:.2f}s" cx="{xr:.1f}" cy="{yr:.0f}" r="30" fill="url(#h{side})"/>'
                      f'<circle class="r" style="animation-delay:{delay:.2f}s" cx="{xr:.1f}" cy="{yr:.0f}" r="62" stroke="{c}" stroke-width="3.5"/>')
@@ -280,4 +304,4 @@ def market(seed):
             + gradient("hbid", [(0, WHITE), (.3, ICE, .75), (1, ICE, 0)], "radial") + gradient("hask", [(0, WHITE), (.3, ROSE, .75), (1, ROSE, 0)], "radial")
             + gradient("sun", [(0, "#ffd9a0", .8), (.3, AMBER, .35), (.65, ROSE, .12), (1, ROSE, 0)], "radial"))
     art = f'<circle cx="{vx}" cy="{vy}" r="120" fill="url(#sun)"/><g class="o2">{art}</g>'
-    return card("Market making", "flying through the order book, inventory skews my quotes", css, art, "#231440", "#5c2a1c", defs, sway=False)
+    return card("Market making", "laddered quotes, deeper in volatile markets", css, art, "#231440", "#5c2a1c", defs, sway=False)

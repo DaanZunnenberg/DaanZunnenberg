@@ -30,7 +30,7 @@ In joint work in progress with Alexander Dürre, I extend these ideas to depende
 <a href="https://github.com/DaanZunnenberg/FunctionalScale"><img src="assets/volatility.svg" width="49%" alt="Functional volatility: a glowing three-dimensional surface in which a shock to the volatility curve of one day rises in the centre and ripples outward into later days"></a>
 <a href="https://github.com/DaanZunnenberg/FunctionalMH"><img src="assets/stationarity.svg" width="49%" alt="Stationarity: a diffusion wanders between three wells while its occupation measure builds up"></a>
 <a href="https://daanzunnenberg.com/publications/"><img src="assets/depth.svg" width="49%" alt="Tukey depth: nested convex regions rise into a rotating tower with the Tukey median at the summit, while a halfspace boundary rolls around it"></a>
-<a href="gallery.py"><img src="assets/market.svg" width="49%" alt="Market making: a flight through a limit order book, with bid and ask depth as canyon walls, the mid price as a river and two quotes as rails"></a>
+<a href="gallery.py"><img src="assets/market.svg" width="49%" alt="Market making: a flight through a limit order book, with bid and ask depth as canyon walls, the mid price as a river, and quotes that form price ladders and climb deeper into the book when the price is volatile"></a>
 </p>
 
 - **[Functional volatility surface modelling](https://daanzunnenberg.com/projects/functional-volatility-surface-modelling/)**: score-driven GAS-GARCH dynamics for whole intraday volatility curves in $`L^2[0,1]`$, with a B-spline basis and a Student *t* likelihood that damps outliers. [Code](https://github.com/DaanZunnenberg/FunctionalScale)
