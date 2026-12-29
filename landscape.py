@@ -83,13 +83,16 @@ def draw(seed, still=False):
         return out
 
     css += appear("d2", 24) + f".d2{{animation:d2 {CYCLE}s infinite}}\n"
+    # Each ridge is filled only down to where the next one always covers it.
+    skirt = [H + 60] + [min(H + 60, int(sy[:, j - 1].max()) + 6) for j in range(1, ROWS)]
+    skirt = [max(skirt[:j + 1][-1], int(sy[:, j].max()) + 6) for j in range(ROWS)]
     for j in range(ROWS - 1, -1, -1):
         far = j / (ROWS - 1)
         base, peak = HORIZON + EYE * FOCAL / Z[j], HORIZON + (EYE - .98) * FOCAL / Z[j]
         where = dict(gradientUnits="userSpaceOnUse", x1=0, x2=0, y1=f"{peak:.0f}")
         defs += gradient(f"s{j}", [(0, WHITE), (.16, AMBER), (.4, ROSE), (.68, VIOLET), (1, mix("#2140a0", "#3a2c78", far))], y2=f"{base:.0f}", **where)
         defs += gradient(f"f{j}", [(0, "#3d1a3c"), (.45, "#170f38"), (1, mix("#04060f", "#150f33", far))], y2=f"{base + 26:.0f}", **where)
-        ridge = ["M" + "L".join(f"{x:.0f} {y:.1f}" for x, y in zip(px[f, j], sy[f, j])) + "V560H-160Z" for f in range(FRAMES + 1)]
+        ridge = ["M" + "L".join(f"{x:.0f} {y:.1f}" for x, y in zip(px[f, j], sy[f, j])) + f"V{skirt[j]}H-160Z" for f in range(FRAMES + 1)]
         terrain += (f'<path fill="url(#f{j})" stroke="url(#s{j})" stroke-width="{.7 + .9 / Z[j]:.2f}" '
                     f'stroke-opacity="{.95 - .45 * far:.2f}" {moving(ridge)}</path>')
         ids = [i for i in np.flatnonzero(T[:, 0] == j) if i >= 16]

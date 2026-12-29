@@ -40,10 +40,10 @@ def line(points, closed=False):
 
 def appear(name, start, end=94):
     """Keyframes that fade something in at start % and out at the end of the loop."""
-    return f"@keyframes {name}{{0%,{start:.1f}%{{opacity:0}}{start + 2.5:.1f}%,{end}%{{opacity:1}}100%{{opacity:0}}}}\n"
+    return f"@keyframes {name}{{0%,{start:.1f}%{{opacity:0;visibility:hidden}}{start + 2.5:.1f}%,{end}%{{opacity:1;visibility:visible}}100%{{opacity:0;visibility:hidden}}}}\n"
 
 
 def trace(name, start, stop, end=94):
     """Keyframes that draw a path (pathLength=1) between start % and stop %."""
-    return (f"@keyframes {name}{{0%,{start:.1f}%{{stroke-dashoffset:1;opacity:0}}{start + .1:.1f}%{{opacity:1}}"
-            f"{stop:.1f}%,{end}%{{stroke-dashoffset:0;opacity:1}}100%{{stroke-dashoffset:0;opacity:0}}}}\n")
+    return (f"@keyframes {name}{{0%,{start:.1f}%{{stroke-dashoffset:1;opacity:0;visibility:hidden}}{start + .1:.1f}%{{opacity:1;visibility:visible}}"
+            f"{stop:.1f}%,{end}%{{stroke-dashoffset:0;opacity:1;visibility:visible}}100%{{stroke-dashoffset:0;opacity:0;visibility:hidden}}}}\n")

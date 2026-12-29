@@ -248,12 +248,16 @@ def market(seed):
     vx, vy, near, far = CX, CY - 34, .42, 8.0           # vanishing point and range of distances
     steps = 26
     dist = lambda t: far + (near - far) * t
-    grow = "".join(f"{100 * t:.1f}%{{transform:scale({1 / dist(t):.4f});opacity:{min(1, t / .22, (1 - t) / .06):.2f}}}" for t in np.linspace(0, 1, steps) ** .55)
+    # Slices fade through the inherited fill and stroke opacity. Group opacity would make the
+    # browser compose every slice in a layer of its own. Fixed opacities are part of the colour.
+    fade = lambda t: "fill-opacity:{0:.2f};stroke-opacity:{0:.2f}".format(min(1, t / .22, (1 - t) / .06))
+    alpha = lambda c, o: f"{c}{round(255 * o):02x}"
+    grow = "".join(f"{100 * t:.1f}%{{transform:scale({1 / dist(t):.4f});{fade(t)}}}" for t in np.linspace(0, 1, steps) ** .55)
     css = f"@keyframes fly{{{grow}}}.s{{transform-origin:{vx}px {vy}px;animation:fly {cycle}s linear infinite}}\n"
     hit = (far - 1.7) / (far - near)                    # flares go off as they pass this point
     css += (f"@keyframes flare{{0%,{100 * hit - 5:.1f}%{{transform:scale(.25);opacity:.8}}{100 * hit:.1f}%{{transform:scale(1.5);opacity:1}}"
             f"{100 * hit + 4:.1f}%,100%{{transform:scale(.6);opacity:.55}}}}.x{{transform-box:fill-box;transform-origin:center;animation:flare {cycle}s ease-out infinite}}\n")
-    css += (f"@keyframes shock{{0%,{100 * hit - 1:.1f}%{{transform:scale(.05);opacity:0}}{100 * hit:.1f}%{{opacity:1}}{100 * hit + 6:.1f}%,100%{{transform:scale(1);opacity:0}}}}"
+    css += (f"@keyframes shock{{0%,{100 * hit - 1:.1f}%{{transform:scale(.05);opacity:0;visibility:hidden}}{100 * hit:.1f}%{{opacity:1;visibility:visible}}{100 * hit + 6:.1f}%,100%{{transform:scale(1);opacity:0;visibility:hidden}}}}"
             f".r{{transform-box:fill-box;transform-origin:center;animation:shock {cycle}s ease-out infinite}}\n")
     css += f"@keyframes bank{{from{{transform:rotate(-5deg) translateX(9px)}}to{{transform:rotate(5deg) translateX(-9px)}}}}.o2{{transform-origin:{vx}px {vy}px;animation:bank 9s ease-in-out infinite alternate}}\n"
     unit, deck = 74, 138                                # pixels per price step at distance 1, height of the camera
@@ -283,14 +287,13 @@ def market(seed):
                     x += sign * 31
                     pts.append((x, y0 - 15 * cum[b]))
                 d = line(pts)
-                body += (f'<path d="{d}V{y0:.0f}Z" fill="url(#w{a})" /><path d="{d}" stroke="{c}" stroke-width="2" stroke-opacity=".7"/>')
-            body += f'<path d="M{x0 - unit * 1.05:.0f},{y0:.0f}H{x0 + unit * 1.05:.0f}" stroke="{VIOLET}" stroke-opacity=".5" stroke-width="1.4"/>'
+                body += (f'<path d="{d}V{y0:.0f}Z" fill="url(#w{a})" /><path d="{d}" stroke="{alpha(c, .7)}" stroke-width="2"/>')
+            body += f'<path d="M{x0 - unit * 1.05:.0f},{y0:.0f}H{x0 + unit * 1.05:.0f}" stroke="{alpha(VIOLET, .5)}" stroke-width="1.4"/>'
         for sign, c in ((-1, ICE), (1, ROSE)):
             spots = [(*quote(i, sign, l), active(i, l)) for l in range(rungs)]
             spots = [p for p in spots if p[2] > .05]
             if i % sub == 0 and len(spots) > 1:         # rungs join the rails into a ladder
-                body += (f'<path d="{line([p[:2] for p in spots])}" stroke="{mix(c, WHITE, .6)}" stroke-width="2.6" '
-                         f'stroke-opacity="{.75 * spots[1][2]:.2f}"/>')
+                body += (f'<path d="{line([p[:2] for p in spots])}" stroke="{alpha(mix(c, WHITE, .6), .75 * spots[1][2])}" stroke-width="2.6"/>')
             for l, (xr, yr, on) in enumerate(spots):
                 body += (f'<circle cx="{xr:.1f}" cy="{yr:.1f}" r="{(4.8 - .5 * l) * on:.1f}" fill="{mix(c, WHITE, .45 - .08 * l)}"/>')
         body += f'<circle cx="{x0:.1f}" cy="{y0 - 3:.0f}" r="5.4" fill="{AMBER}"/>'
