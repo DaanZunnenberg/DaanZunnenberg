@@ -41,6 +41,83 @@ In joint work in progress with Alexander Dürre, I extend these ideas to depende
 
 The diffusion in the second picture follows Langevin dynamics, the same kind of stochastic differential equation that score-based **generative AI** samples from.
 
-<sub>Every picture is simulated in Python from the model it shows. All but the generic chaining animation are redrawn each Monday from a new random seed.</sub>
+### Activity
+
+<a href="https://github.com/DaanZunnenberg?tab=overview"><img src="assets/activity.svg" width="100%" alt="A year of GitHub contributions as a glowing skyline with one column per day. The fitted intensity of a count process runs behind it."></a>
+
+Contributions cluster, much like volatility. The curve is the fitted intensity $`\lambda_t`$ of a Poisson autoregression for the daily counts $`N_t`$, the analogue of a GARCH(1,1) model for count data. Click on a month to see what I worked on.
+
+<!-- activity -->
+<details open>
+<summary><b>December 2026</b> · 53 contributions on 16 days</summary>
+
+- [DaanZunnenberg](https://github.com/DaanZunnenberg/DaanZunnenberg/commits?author=DaanZunnenberg&since=2026-12-01&until=2026-12-31): 12 commits
+- [DaanZunnenberg.github.io](https://github.com/DaanZunnenberg/DaanZunnenberg.github.io/commits?author=DaanZunnenberg&since=2026-12-01&until=2026-12-31): 11 commits
+- [FunctionalMH](https://github.com/DaanZunnenberg/FunctionalMH/commits?author=DaanZunnenberg&since=2026-12-01&until=2026-12-31): 3 commits
+- [FunctionalScale](https://github.com/DaanZunnenberg/FunctionalScale/commits?author=DaanZunnenberg&since=2026-12-01&until=2026-12-31): 1 commit
+- [Everything in December](https://github.com/DaanZunnenberg?tab=overview&from=2026-12-01&to=2026-12-31)
+
+</details>
+
+<details>
+<summary><b>November 2026</b> · 89 contributions on 20 days</summary>
+
+- [DaanZunnenberg.github.io](https://github.com/DaanZunnenberg/DaanZunnenberg.github.io/commits?author=DaanZunnenberg&since=2026-11-01&until=2026-11-30): 14 commits
+- [RiskFunctions](https://github.com/DaanZunnenberg/RiskFunctions/commits?author=DaanZunnenberg&since=2026-11-01&until=2026-11-30): 10 commits
+- [AthenaBot](https://github.com/DaanZunnenberg/AthenaBot/commits?author=DaanZunnenberg&since=2026-11-01&until=2026-11-30): 10 commits
+- [Aletheia](https://github.com/DaanZunnenberg/Aletheia/commits?author=DaanZunnenberg&since=2026-11-01&until=2026-11-30): 10 commits
+- [MultipleSignalClassification](https://github.com/DaanZunnenberg/MultipleSignalClassification/commits?author=DaanZunnenberg&since=2026-11-01&until=2026-11-30): 1 commit
+- [Everything in November](https://github.com/DaanZunnenberg?tab=overview&from=2026-11-01&to=2026-11-30)
+
+</details>
+
+<details>
+<summary><b>October 2026</b> · 80 contributions on 22 days</summary>
+
+- [DaanZunnenberg.github.io](https://github.com/DaanZunnenberg/DaanZunnenberg.github.io/commits?author=DaanZunnenberg&since=2026-10-01&until=2026-10-31): 25 commits
+- [FunctionalScale](https://github.com/DaanZunnenberg/FunctionalScale/commits?author=DaanZunnenberg&since=2026-10-01&until=2026-10-31): 2 commits
+- [DynamicCluster](https://github.com/DaanZunnenberg/DynamicCluster/commits?author=DaanZunnenberg&since=2026-10-01&until=2026-10-31): 1 commit
+- [Everything in October](https://github.com/DaanZunnenberg?tab=overview&from=2026-10-01&to=2026-10-31)
+
+</details>
+
+<details>
+<summary><b>September 2026</b> · 238 contributions on 26 days</summary>
+
+- [Aletheia](https://github.com/DaanZunnenberg/Aletheia/commits?author=DaanZunnenberg&since=2026-09-01&until=2026-09-30): 24 commits
+- [AthenaBot](https://github.com/DaanZunnenberg/AthenaBot/commits?author=DaanZunnenberg&since=2026-09-01&until=2026-09-30): 21 commits
+- [DaanZunnenberg.github.io](https://github.com/DaanZunnenberg/DaanZunnenberg.github.io/commits?author=DaanZunnenberg&since=2026-09-01&until=2026-09-30): 2 commits
+- [TardisDevParser](https://github.com/DaanZunnenberg/TardisDevParser/commits?author=DaanZunnenberg&since=2026-09-01&until=2026-09-30): 1 commit
+- [RiskFunctions](https://github.com/DaanZunnenberg/RiskFunctions/commits?author=DaanZunnenberg&since=2026-09-01&until=2026-09-30): 1 commit
+- [Everything in September](https://github.com/DaanZunnenberg?tab=overview&from=2026-09-01&to=2026-09-30)
+
+</details>
+
+<details>
+<summary><b>August 2026</b> · 371 contributions on 30 days</summary>
+
+- [DaanZunnenberg.github.io](https://github.com/DaanZunnenberg/DaanZunnenberg.github.io/commits?author=DaanZunnenberg&since=2026-08-01&until=2026-08-31): 40 commits
+- [FunctionalMH](https://github.com/DaanZunnenberg/FunctionalMH/commits?author=DaanZunnenberg&since=2026-08-01&until=2026-08-31): 10 commits
+- [FunctionalCurves](https://github.com/DaanZunnenberg/FunctionalCurves/commits?author=DaanZunnenberg&since=2026-08-01&until=2026-08-31): 8 commits
+- [FunctionalScale](https://github.com/DaanZunnenberg/FunctionalScale/commits?author=DaanZunnenberg&since=2026-08-01&until=2026-08-31): 7 commits
+- [DynamicCluster](https://github.com/DaanZunnenberg/DynamicCluster/commits?author=DaanZunnenberg&since=2026-08-01&until=2026-08-31): 7 commits
+- [Everything in August](https://github.com/DaanZunnenberg?tab=overview&from=2026-08-01&to=2026-08-31)
+
+</details>
+
+<details>
+<summary><b>July 2026</b> · 959 contributions on 21 days</summary>
+
+- [DaanZunnenberg.github.io](https://github.com/DaanZunnenberg/DaanZunnenberg.github.io/commits?author=DaanZunnenberg&since=2026-07-01&until=2026-07-31): 795 commits
+- [FunctionalScale](https://github.com/DaanZunnenberg/FunctionalScale/commits?author=DaanZunnenberg&since=2026-07-01&until=2026-07-31): 33 commits
+- [Aletheia](https://github.com/DaanZunnenberg/Aletheia/commits?author=DaanZunnenberg&since=2026-07-01&until=2026-07-31): 32 commits
+- [ForeignExchangeData](https://github.com/DaanZunnenberg/ForeignExchangeData/commits?author=DaanZunnenberg&since=2026-07-01&until=2026-07-31): 22 commits
+- [FunctionalMH](https://github.com/DaanZunnenberg/FunctionalMH/commits?author=DaanZunnenberg&since=2026-07-01&until=2026-07-31): 17 commits
+- [Everything in July](https://github.com/DaanZunnenberg?tab=overview&from=2026-07-01&to=2026-07-31)
+
+</details>
+<!-- /activity -->
+
+<sub>Every picture is computed in Python. The simulations, except generic chaining, are redrawn each Monday from a new random seed, and the activity is updated daily.</sub>
 
 [Website](https://daanzunnenberg.com) · [Publications](https://daanzunnenberg.com/publications/) · [Google Scholar](https://scholar.google.com/citations?user=JLg2KjEAAAAJ) · [LinkedIn](https://www.linkedin.com/in/daanzunnenberg/)
