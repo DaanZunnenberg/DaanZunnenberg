@@ -2,8 +2,9 @@
 
 The terrain is a Gaussian field that moves in time, X_s = cos(a_s) A + sin(a_s) B with
 A and B independent copies, damped towards the viewer. T is a set of 256 points on it,
-with nets T_0, T_1, T_2, T_3 of 1, 4, 16 and 256 points, so |T_n| <= 2^(2^n). Every point
-is reached by hops through the nets. The rose chain ends at the maximum over T.
+with nested nets T_0, ..., T_5 of 1, 3, 8, 24, 72 and 256 points, so |T_n| <= 2^(2^n).
+One chain is drawn, for the maximum t over T. It jumps from pi_n(t), the point of T_n
+closest to t, to pi_{n+1}(t), so every jump starts where the previous one landed.
 """
 import numpy as np
 
@@ -14,7 +15,7 @@ HORIZON, FOCAL, EYE = 212, 420, .72        # projection
 ROWS, COLS, FRAMES = 42, 76, 12
 SWAY, SWING = .1, .5                       # camera movement, field movement
 Z = 1.02 * (4.6 / 1.02) ** (np.arange(ROWS) / (ROWS - 1))   # depth of each ridge
-SIZES = [1, 4, 16, 256]
+SIZES = [1, 3, 8, 24, 72, 256]
 
 
 def layout(rng):
@@ -42,26 +43,37 @@ def layout(rng):
     value, P = h[:, T[:, 0], T[:, 1]], where(T)
     order = [int(value[0].argmin())]        # T_0 is the lowest point, then farthest points
     dist = np.linalg.norm(P - P[order[0]], axis=1)
-    while len(order) < 16:
+    while len(order) < 256:
         order.append(int(dist.argmax()))
         dist = np.minimum(dist, np.linalg.norm(P - P[order[-1]], axis=1))
-    order += [i for i in range(256) if i not in set(order)]
     T, P, value = T[order], P[order], value[:, order]
-    near = lambda i, n: int(np.linalg.norm(P[:SIZES[n]] - P[i], axis=1).argmin())
     top = int(value[0].argmax())
-    path = [0, near(near(top, 2), 1), near(top, 2), top]
+    path = [int(np.linalg.norm(P[:size] - P[top], axis=1).argmin()) for size in SIZES]
     path = [p for i, p in enumerate(path) if i == 0 or p != path[i - 1]]
     pt = np.stack([px[:, T[:, 0], T[:, 1]], sy[:, T[:, 0], T[:, 1]]], -1)       # frame, point, xy
     steady = (value.argmax(1) == top).all()                                      # the maximum stays put
-    return px, sy, T, near, top, path, pt, steady
+    return px, sy, T, top, path, pt, steady
+
+
+def good(px, sy, top, path, pt, steady):
+    """A clear view: the summit stands out, and the jumps are visible and mostly shrink."""
+    x, y = pt[0][top]
+    if not (steady and len(path) >= 5 and 490 < x < 700 and 122 < pt[:, top, 1].min() and y < 185
+            and sy[:, :, px[0, 0] < 380].min() > 196):
+        return False
+    way = pt[:, path]
+    jump = np.linalg.norm(np.diff(way, axis=1), axis=2).mean(0)
+    return (jump.argmax() == 0 and jump[0] > 200 and jump.min() > 13 and (np.diff(jump) > 0).sum() <= 1
+            and way[:, 0, 0].min() > 60 and way[..., 0].max() < W - 40 and way[..., 1].max() < H - 90)
 
 
 def draw(seed, still=False):
     for attempt in range(5000):
-        px, sy, T, near, top, path, pt, steady = layout(np.random.default_rng([seed, attempt]))
-        if (steady and len(path) == 4 and 490 < pt[0][top][0] < 700 and 122 < pt[:, top, 1].min()
-                and pt[0][top][1] < 185 and sy[:, :, px[0, 0] < 380].min() > 196):
+        px, sy, T, top, path, pt, steady = layout(np.random.default_rng([seed, attempt]))
+        if good(px, sy, top, path, pt, steady):
             break
+    else:
+        raise SystemExit("no landscape with a clear chain found")
     rng = np.random.default_rng(seed)
     css, defs, terrain, chains = "", "", "", ""
 
@@ -82,7 +94,12 @@ def draw(seed, still=False):
             out.append(f"M{ax:.1f} {ay:.1f}Q{(ax + bx) / 2:.1f} {(ay + by) / 2 - lift:.1f} {bx:.1f} {by:.1f}")
         return out
 
-    css += appear("d2", 24) + f".d2{{animation:d2 {CYCLE}s infinite}}\n"
+    # Each jump takes less time than the one before, and starts where that one landed.
+    spans, start = [], 9
+    for hop in range(len(path) - 1):
+        spans.append((start, start + 10 * .84**hop))
+        start = spans[-1][1] + 1.2
+    css += appear("d2", spans[2][0] - 4) + f".d2{{animation:d2 {CYCLE}s infinite}}\n"
     # Each ridge is filled only down to where the next one always covers it.
     skirt = [H + 60] + [min(H + 60, int(sy[:, j - 1].max()) + 6) for j in range(1, ROWS)]
     skirt = [max(skirt[:j + 1][-1], int(sy[:, j].max()) + 6) for j in range(ROWS)]
@@ -95,32 +112,34 @@ def draw(seed, still=False):
         ridge = ["M" + "L".join(f"{x:.0f} {y:.1f}" for x, y in zip(px[f, j], sy[f, j])) + f"V{skirt[j]}H-160Z" for f in range(FRAMES + 1)]
         terrain += (f'<path fill="url(#f{j})" stroke="url(#s{j})" stroke-width="{.7 + .9 / Z[j]:.2f}" '
                     f'stroke-opacity="{.95 - .45 * far:.2f}" {moving(ridge)}</path>')
-        ids = [i for i in np.flatnonzero(T[:, 0] == j) if i >= 16]
+        ids = [i for i in np.flatnonzero(T[:, 0] == j) if i >= SIZES[2]]
         if ids:
             terrain += f'<path class="d2" stroke="{WHITE}" stroke-opacity=".8" stroke-width="{1.8 + 3 / Z[j]:.1f}" {moving(dot(ids))}</path>\n'
 
-    css += "@keyframes run{from{stroke-dashoffset:1.03}to{stroke-dashoffset:0}}.run{stroke-dasharray:.03 1;animation:run 2.6s cubic-bezier(.5,0,.5,1) infinite}\n"
-    for n, (start, stop, colour, width, opacity) in enumerate(((3, 10, AMBER, 1.8, .85), (13, 21, ICE, 1.1, .6))):
-        css += trace(f"e{n}", start, stop) + appear(f"d{n}", stop - 2)
-        css += f".e{n}{{stroke-dasharray:1;animation:e{n} {CYCLE}s ease-in-out infinite}}.d{n}{{animation:d{n} {CYCLE}s infinite}}\n"
-        ids = range(SIZES[n], SIZES[n + 1])
-        for i in ids:
-            way = moving(arc(near(i, n), i))
-            chains += f'<path class="e{n}" pathLength="1" stroke="{colour}" stroke-width="{width}" stroke-opacity="{opacity}" {way}</path>'
-            if not still:
-                chains += (f'<g class="d{n}"><path class="run" style="animation-delay:{-2.6 * rng.random():.2f}s" pathLength="1" '
-                           f'stroke="{WHITE}" stroke-width="{width * 1.8}" {way}</path></g>')
-        r = (9.2, 5.8)[n]
+    for n, (colour, r) in enumerate(((AMBER, 7.5), (ICE, 5))):          # the coarse nets T_1 and T_2
+        ids = [i for i in range(SIZES[n], SIZES[n + 1]) if i not in path]
+        css += appear(f"d{n}", spans[n][0] - 4) + f".d{n}{{animation:d{n} {CYCLE}s infinite}}\n"
         chains += (f'<g class="d{n}" stroke="{colour}"><path stroke-width="{r * 2.6:.1f}" stroke-opacity=".2" {moving(dot(ids))}</path>'
                    f'<path stroke-width="{r}" {moving(dot(ids))}</path></g>\n')
-    chains += (f'<g stroke="{AMBER}"><path stroke-width="28" stroke-opacity=".2" {moving(dot([0]))}</path>'
-               f'<path stroke-width="11" {moving(dot([0]))}</path></g>')
     for hop, (a, b) in enumerate(zip(path, path[1:])):
-        css += trace(f"w{hop}", 36 + 6 * hop, 42 + 6 * hop)
-        css += f".w{hop}{{stroke-dasharray:1;animation:w{hop} {CYCLE}s ease-in-out infinite}}\n"
+        way, (begin, end) = moving(arc(a, b)), spans[hop]
+        css += trace(f"w{hop}", begin, end) + f".w{hop}{{stroke-dasharray:1;animation:w{hop} {CYCLE}s ease-in-out infinite}}\n"
+        thin = .9**hop
         for c, w, o in ((ROSE, 13, .16), (ROSE, 6, .4), ("#ffe3df", 2.4, 1)):
-            chains += f'<path class="w{hop}" pathLength="1" stroke="{c}" stroke-width="{w}" stroke-opacity="{o}" {moving(arc(a, b))}</path>'
-    css += appear("peak", 53) + f".peak{{animation:peak {CYCLE}s infinite}}\n"
+            chains += f'<path class="w{hop}" pathLength="1" stroke="{c}" stroke-width="{w * thin:.1f}" stroke-opacity="{o}" {way}</path>'
+        # The jumping point: a dash of length zero that runs along the arc.
+        css += (f"@keyframes j{hop}{{0%,{begin:.1f}%{{stroke-dashoffset:0;visibility:hidden}}{begin + .1:.1f}%{{visibility:visible}}"
+                f"{end:.1f}%{{stroke-dashoffset:-1;visibility:visible}}{end + .1:.1f}%,100%{{stroke-dashoffset:-1;visibility:hidden}}}}\n"
+                f".j{hop}{{stroke-dasharray:0 2;visibility:hidden;animation:j{hop} {CYCLE}s ease-in-out infinite}}\n")
+        if not still:
+            chains += f'<path class="j{hop}" pathLength="1" stroke="{WHITE}" stroke-width="11" {way}</path>'
+    for n, i in enumerate(path[:-1]):                                   # the landing points pi_n(t)
+        if n:
+            css += appear(f"p{n}", spans[n - 1][1] - .3) + f".p{n}{{animation:p{n} {CYCLE}s infinite}}\n"
+        r = 11 * .88**n
+        chains += (f'<g class="p{n}" stroke="{AMBER if n == 0 else ROSE}"><path stroke-width="{2.5 * r:.1f}" stroke-opacity=".25" {moving(dot([i]))}</path>'
+                   f'<path stroke-width="{r:.1f}" {moving(dot([i]))}</path><path stroke="{WHITE}" stroke-width="{.45 * r:.1f}" {moving(dot([i]))}</path></g>')
+    css += appear("peak", spans[-1][1]) + f".peak{{animation:peak {CYCLE}s infinite}}\n"
     css += "@keyframes ring{from{stroke-width:8;stroke-opacity:.7}to{stroke-width:84;stroke-opacity:0}}.ring{animation:ring 2.4s ease-out infinite}\n"
     chains += (f'<g class="peak" stroke="{WHITE}"><path class="ring" stroke-width="60" stroke-opacity=".12" {moving(dot([top]))}</path>'
                f'<path stroke="{AMBER}" stroke-width="30" stroke-opacity=".35" {moving(dot([top]))}</path>'

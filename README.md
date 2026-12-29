@@ -1,4 +1,4 @@
-<a href="landscape.py"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/header-still.svg"><img src="assets/header.svg" width="100%" alt="Daan Zunnenberg: mathematician, machine learning and AI enthusiast, and quant researcher. A moving random landscape at dusk, with chains of light hopping through finer and finer nets to its summit."></picture></a>
+<a href="landscape.py"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/header-still.svg"><img src="assets/header.svg" width="100%" alt="Daan Zunnenberg: mathematician, machine learning and AI enthusiast, and quant researcher. A moving random landscape at dusk, with one connected chain of light jumping through finer and finer nets to its summit."></picture></a>
 
 I'm **Daan Zunnenberg**, a mathematician, **machine learning** and **AI** enthusiast, and quant researcher, with knowledge in high-dimensional probability, empirical process theory, **statistical learning theory**, stochastic processes, volatility modelling and market making.
 
@@ -20,7 +20,7 @@ where the infimum is taken over all admissible sequences. The majorizing measure
 
 for a universal constant $`L > 0`$. Since the supremum is taken outside the sum, each point contributes only through its own chain of cells. Dudley's entropy integral takes the supremum at every scale separately, and it is not sharp in general. In statistical learning theory, the upper bound extends to processes with subgaussian increments and yields uniform deviation bounds over classes of functions.
 
-<a href="partitions.py"><img src="assets/chaining.svg" width="100%" alt="An endless zoom into a Gaussian field. Each cell bursts into 4, 4, 16 and then 256 smaller cells, while bars show the terms of the gamma-2 functional for the point being followed."></a>
+<a href="partitions.py"><img src="assets/chaining.svg" width="100%" alt="An endless zoom into a Gaussian field. Each cell bursts into 4, 4 and then 16 smaller cells, and each level adds a link to the chain of the point being followed, while bars show the terms of the gamma-2 functional for that point."></a>
 
 In joint work in progress with Alexander Dürre, I extend these ideas to dependent data. We prove maximal inequalities for empirical processes of $`\beta`$-mixing random variables by combining admissible partitions with coupling.
 
