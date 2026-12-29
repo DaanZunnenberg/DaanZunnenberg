@@ -49,9 +49,9 @@ Contributions cluster, much like volatility. The curve is the fitted intensity $
 
 <!-- activity -->
 <details open>
-<summary><b>December 2026</b> · 53 contributions on 16 days</summary>
+<summary><b>December 2026</b> · 54 contributions on 16 days</summary>
 
-- [DaanZunnenberg](https://github.com/DaanZunnenberg/DaanZunnenberg/commits?author=DaanZunnenberg&since=2026-12-01&until=2026-12-31): 12 commits
+- [DaanZunnenberg](https://github.com/DaanZunnenberg/DaanZunnenberg/commits?author=DaanZunnenberg&since=2026-12-01&until=2026-12-31): 13 commits
 - [DaanZunnenberg.github.io](https://github.com/DaanZunnenberg/DaanZunnenberg.github.io/commits?author=DaanZunnenberg&since=2026-12-01&until=2026-12-31): 11 commits
 - [FunctionalMH](https://github.com/DaanZunnenberg/FunctionalMH/commits?author=DaanZunnenberg&since=2026-12-01&until=2026-12-31): 3 commits
 - [FunctionalScale](https://github.com/DaanZunnenberg/FunctionalScale/commits?author=DaanZunnenberg&since=2026-12-01&until=2026-12-31): 1 commit
