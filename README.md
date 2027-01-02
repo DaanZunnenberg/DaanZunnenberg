@@ -49,7 +49,14 @@ Contributions cluster, much like volatility. The curve is the fitted intensity $
 
 <!-- activity -->
 <details open>
-<summary><b>December 2026</b> · 65 contributions on 18 days</summary>
+<summary><b>January 2027</b> · 12 contributions on 2 days</summary>
+
+- [Everything in January](https://github.com/DaanZunnenberg?tab=overview&from=2027-01-01&to=2027-01-31)
+
+</details>
+
+<details>
+<summary><b>December 2026</b> · 68 contributions on 18 days</summary>
 
 - [DaanZunnenberg](https://github.com/DaanZunnenberg/DaanZunnenberg/commits?author=DaanZunnenberg&since=2026-12-01&until=2026-12-31): 13 commits
 - [DaanZunnenberg.github.io](https://github.com/DaanZunnenberg/DaanZunnenberg.github.io/commits?author=DaanZunnenberg&since=2026-12-01&until=2026-12-31): 11 commits
@@ -102,18 +109,6 @@ Contributions cluster, much like volatility. The curve is the fitted intensity $
 - [FunctionalScale](https://github.com/DaanZunnenberg/FunctionalScale/commits?author=DaanZunnenberg&since=2026-08-01&until=2026-08-31): 7 commits
 - [DynamicCluster](https://github.com/DaanZunnenberg/DynamicCluster/commits?author=DaanZunnenberg&since=2026-08-01&until=2026-08-31): 7 commits
 - [Everything in August](https://github.com/DaanZunnenberg?tab=overview&from=2026-08-01&to=2026-08-31)
-
-</details>
-
-<details>
-<summary><b>July 2026</b> · 959 contributions on 21 days</summary>
-
-- [DaanZunnenberg.github.io](https://github.com/DaanZunnenberg/DaanZunnenberg.github.io/commits?author=DaanZunnenberg&since=2026-07-01&until=2026-07-31): 795 commits
-- [FunctionalScale](https://github.com/DaanZunnenberg/FunctionalScale/commits?author=DaanZunnenberg&since=2026-07-01&until=2026-07-31): 33 commits
-- [Aletheia](https://github.com/DaanZunnenberg/Aletheia/commits?author=DaanZunnenberg&since=2026-07-01&until=2026-07-31): 32 commits
-- [ForeignExchangeData](https://github.com/DaanZunnenberg/ForeignExchangeData/commits?author=DaanZunnenberg&since=2026-07-01&until=2026-07-31): 22 commits
-- [FunctionalMH](https://github.com/DaanZunnenberg/FunctionalMH/commits?author=DaanZunnenberg&since=2026-07-01&until=2026-07-31): 17 commits
-- [Everything in July](https://github.com/DaanZunnenberg?tab=overview&from=2026-07-01&to=2026-07-31)
 
 </details>
 <!-- /activity -->
